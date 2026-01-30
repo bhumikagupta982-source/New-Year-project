@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Year 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:
+        linear-gradient(rgba(0,0,0,0.15)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80");
+      background-size:cover;
+      background-position:center;
+      color:white;
+      overflow:hidden;
+    }
+
+    section{
+      position:relative;
+      text-align:center;
+      padding:20px;
+    }
+
+    h2{
+      font-family: 'Great Vibes', cursive;
+      font-size:2.4rem;
+      letter-spacing:2px;
+      color:#ffe6f0;
+      text-shadow:0 0 10px rgba(255,180,210,0.6);
+    }
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:5rem;
+      margin:10px 0;
+      color:#ffd6e8;
+      text-shadow:0 0 15px rgba(255,180,210,0.6);
+    }
+
+    p{
+      font-size:1.2rem;
+      opacity:0.9;
+      color:#fff5f9;
+    }
+
+    h4{
+      position:absolute;
+      font-size:2rem;
+      white-space:nowrap;
+      pointer-events:none;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+    }
+  </style>
+</head>
+
+<body>
+
+<section id="center">
+  <h2>New Year • New Life</h2>
+  <h1>2026</h1>
+  <p>Thuu thu thu 🧿🧿… nazar na lage ✨</p>
+  <h4 id="aarti">🧿 🌶 🪔 🌹 💐 🧿</h4>
+</section>
+
+<script>
+  const aarti = document.getElementById("aarti");
+
+  let angle = 0;
+  const radius = 180;
+  const speed = 0.008;
+
+  function animate(){
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    aarti.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+
+    angle += speed;
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
